@@ -1,7 +1,7 @@
 import { Util } from "../util/Util.js";
 
 const exampleList: number[] = [57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76];
-const inputList: number[] = Util.readInputTxt("src/day01/input.txt").map(Number);
+const inputList: number[] = Util.readTxtAsArray("src/day01/input.txt").map(Number);
 
 const countMap: Map<number, number> = new Map<number, number>();
 
