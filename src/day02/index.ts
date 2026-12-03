@@ -1,11 +1,5 @@
 import { Util } from "../util/Util.js";
 
-const example1: string = "roygbv";
-const example2: string = "vbgyor";
-const example3: string = "vvvvvv";
-const example4: string = "vrvbvg";
-const example5: string = "groovyyoyo";
-const example6: string = "roygbvroygbvroygbv";
 const inputSequence: string = Util.readTxtAsString("src/day02/input.txt");
 
 const waypoints: string = "roygbv";
