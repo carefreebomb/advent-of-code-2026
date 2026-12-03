@@ -4,4 +4,6 @@ My solutions for the [Advent of Code 2026](https://adventofcode.com/2026) using 
 
 [Day 01](https://adventofcode.com/2026/day/1): * *
 
-[Day 02](https://adventofcode.com/2026/day/2): 
+[Day 02](https://adventofcode.com/2026/day/2): * *
+
+[Day 03](https://adventofcode.com/2026/day/3): 
