@@ -10,4 +10,10 @@ export class Util {
     public static readTxtAsString(file: string): string {
         return readFileSync(file, "utf-8");
     }
+
+    public static readTxtAsTrimmedString(file: string): string {
+        return readFileSync(file, "utf-8")
+            .replace(/\r?\n/g, "")
+            .trim();
+    }
 }
