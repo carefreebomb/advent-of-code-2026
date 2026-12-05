@@ -10,4 +10,5 @@ My solutions for the [Advent of Code 2026](https://adventofcode.com/2026) using 
 
 [Day 04](https://adventofcode.com/2026/day/4): * *
 
-[Day 05](https://adventofcode.com/2026/day/5): 
+[Day 05](https://adventofcode.com/2026/day/5): * *
+
