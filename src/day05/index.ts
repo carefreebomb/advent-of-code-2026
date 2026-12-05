@@ -6,38 +6,39 @@ const buttons: string[] = Util.readTxtAsString("src/day05/input.txt")
     .split(" ");
 
 const pressButton = (value: number, button: string): number => {
+    let result: number;
+
     if (button === "bksp") {
-        return Math.floor(value / 10);
-    }
-
-    if (button === "oct") {
-        return parseInt(value.toString(8), 10);
-    }
-
-    if (button.startsWith("*")) {
-        return value * Number(button.slice(1));
-    }
-
-    if (button.startsWith("/")) {
-        return Math.floor(value / Number(button.slice(1)));
-    }
-
-    if (button.includes("->")) {
+        result = Math.floor(value / 10);
+    } else if (button === "oct") {
+        result = parseInt(value.toString(8), 10);
+    } else if (button.startsWith("*")) {
+        result = value * Number(button.slice(1));
+    } else if (button.startsWith("/")) {
+        result = Math.floor(value / Number(button.slice(1)));
+    } else if (button.includes("->")) {
         const [from, to] = button.split("->");
-        return Number(value.toString().replaceAll(from, to));
+        result = Number(value.toString().replaceAll(from, to));
+    } else {
+        result = Number(value === 0 ? button : `${value}${button}`);
     }
 
-    return Number(value === 0 ? button : `${value}${button}`);
+    return result > 9999 ? value : result;
 }
 
 const reachable: Set<number> = new Set([0]);
+const queue: number[] = [0];
+let index: number = 0;
 
-for (let i: number = 0; i < 3; i++) {
-    const currentNumbers: number[] = [...reachable];
+while (index < queue.length) {
+    const value: number = queue[index++];
 
-    for (const current of currentNumbers) {
-        for (const button of buttons) {
-            reachable.add(pressButton(current, button));
+    for (const button of buttons) {
+        const result: number = pressButton(value, button);
+
+        if (!reachable.has(result)) {
+            reachable.add(result);
+            queue.push(result);
         }
     }
 }
@@ -47,4 +48,4 @@ for (const value of reachable) {
     sum += value;
 }
 
-console.log(`(Part 1) Sum:${sum}`);
+console.log(`(Part 2) Sum:${sum}`);
